@@ -6,8 +6,9 @@
     "build": "hexo generate",
     "clean": "hexo clean",
     "server": "hexo server",
-    "deploy": "yarn clean && yarn build && hexo deploy",
-    "restart": "yarn clean && yarn build && yarn server"
+    "deploy": "npm run clean && npm run build && npm run check && hexo deploy",
+    "restart": "npm run clean && npm run build && npm run server",
+    "check": "node tools/check-site.mjs"
   },
   "hexo": {
     "version": "7.3.0"
@@ -25,6 +26,8 @@
     "hexo-renderer-marked": "^7.0.0",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
-    "hexo-theme-landscape": "^1.0.0"
-  }
+    "hexo-theme-landscape": "^1.0.0",
+    "hexo-util": "3.3.0"
+  },
+  "packageManager": "pnpm@9.15.9"
 }

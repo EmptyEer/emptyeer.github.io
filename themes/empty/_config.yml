@@ -1,17 +1,12 @@
+# Empty — a quiet place for ideas.
+github: https://github.com/EmptyEer
+intro: 记录代码、想法，以及每一次探索。
 nav:
- -
-   iconClass: 'icon-home'
-   name: home
-   path: '/'
- -
-   iconClass: 'icon-tag'
-   name: tags
-   path: '/tags'
- -
-   iconClass: 'icon-if_archive_archives_'
-   name: archives
-   path: '/archives'
- -
-   iconClass: 'icon-l-about'
-   name: about
-   path: '/about'
+  - name: 首页
+    path: /
+  - name: 归档
+    path: /archives/
+  - name: 标签
+    path: /tags/
+  - name: 关于
+    path: /about/

@@ -1,0 +1,11 @@
+<aside class="sidebar" aria-label="博客信息">
+  <section class="profile-card panel">
+    <div class="profile-top"><span class="avatar">E<span>✳</span></span><span class="profile-label"><span class="orange-dot"></span> KEEP CREATING</span></div>
+    <h2>嗨，我是 <%= config.author %><span class="wave">↗</span></h2><p><%= theme.intro %><br>在这里，慢慢积累，自由生长。</p>
+    <div class="profile-stats"><a href="<%- url_for('/archives/') %>"><strong><%= site.posts.length %></strong><span>篇文章</span></a><a href="<%- url_for('/categories/') %>"><strong><%= site.categories.length %></strong><span>个分类</span></a><a href="<%- url_for('/tags/') %>"><strong><%= site.tags.length %></strong><span>个标签</span></a></div>
+    <a class="github-link" href="<%= theme.github %>" target="_blank" rel="noopener noreferrer"><%- partial('_partial/icon', {name: 'github'}) %>在 GitHub 找到我<%- partial('_partial/icon', {name: 'arrow'}) %></a>
+  </section>
+  <section class="sidebar-section"><h2><span class="small-heading">探索分类</span><%- partial('_partial/icon', {name: 'folder'}) %></h2><div class="category-list"><% site.categories.filter(c => !c.parent).sort('name').forEach(category => { %><a href="<%- url_for(category.path) %>"><span><%= category.name %></span><span class="count"><%= category_count(category) %></span></a><% }) %></div></section>
+  <section class="sidebar-section"><h2 class="small-heading">标签漫游<span class="muted">#</span></h2><div class="tag-cloud"><% site.tags.sort('length', -1).forEach(tag => { %><a href="<%- url_for(tag.path) %>"><span>#</span> <%= tag.name %></a><% }) %></div></section>
+  <div class="sidebar-note"><span>✳</span><p>保持好奇，持续记录。<br>好的想法，值得被留下。</p><small>A LITTLE SPACE, A LOT OF POSSIBILITIES.</small></div>
+</aside>

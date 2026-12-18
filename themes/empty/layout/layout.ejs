@@ -1,22 +1,17 @@
 <!DOCTYPE html>
-<html lang="<%= config.language %>">
-<%- fragment_cache('head', ()=> {
-  return partial('_partial/head')
-  }) %>
-
-  <body>
-    <%- fragment_cache('header', ()=> {
-      return partial('_partial/header')
-      }) %>
-      <div class="empty-body">
-        <%- fragment_cache('leftMenu', ()=> {
-          return partial('_partial/leftMenu')
-          }) %>
-          <div class="pjax">
-            <%- body %>
-          </div>
-      </div>
-      <%- js('js/index') %>
-  </body>
-
+<html lang="zh-CN">
+<%- partial('_partial/head') %>
+<body data-search-index="<%- url_for('/search.json') %>">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <%- partial('_partial/header') %>
+  <main id="main" class="wrap"><%- body %></main>
+  <%- partial('_partial/footer') %>
+  <dialog class="search-dialog" aria-labelledby="search-title">
+    <div class="search-top"><h2 id="search-title">搜索文章</h2><button class="icon-button search-close" type="button" aria-label="关闭搜索"><%- partial('_partial/icon', {name: 'close'}) %></button></div>
+    <div class="search-input-wrap"><%- partial('_partial/icon', {name: 'search'}) %><input id="search-input" type="search" placeholder="搜索标题、内容或标签…" autocomplete="off" aria-label="搜索关键词"></div>
+    <div class="search-results" aria-live="polite"><p class="search-hint">输入关键词，发现藏在文字里的灵感。</p></div>
+    <div class="search-bottom"><span>全文搜索 · 共 <%= site.posts.length %> 篇文章</span><span><kbd>ESC</kbd> 关闭</span></div>
+  </dialog>
+  <button class="back-top icon-button" type="button" aria-label="回到顶部" hidden><%- partial('_partial/icon', {name: 'up'}) %></button>
+</body>
 </html>

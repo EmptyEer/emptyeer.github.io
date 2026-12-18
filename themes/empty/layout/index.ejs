@@ -1,25 +1,9 @@
-<div class="empty-content">
-  <div class="empty-search-component">
-    <i class="iconfont icon-search"></i>
-    <input id="search-input" autocomplete="off" placeholder="<%= __('Please input the name of the article.') %>" />
-  </div>
-  <div class="empty-article-list">
-    <% site.posts.forEach((post, i)=> { const { title, date, path, tags } = post %>
-      <a class="empty-article-item" href="<%= path %>">
-        <div class="empty-article-title">
-          <%= title %>
-        </div>
-        <div class="empty-article-tags">
-          <% tags.forEach((tag)=> { %>
-            <div class="empty-article-tag-item">
-              <%= tag.name %>
-            </div>
-            <% }) %>
-        </div>
-        <div class="empty-article-date">
-          <%= date.format('YYYY/MM/DD') %>
-        </div>
-      </a>
-      <% }) %>
-  </div>
-</div>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy"><div class="eyebrow"><span class="orange-dot"></span> A PERSONAL CORNER OF THE INTERNET</div><h1 id="hero-title">在空白处，<br>写下新的<span class="hand-drawn">可能<svg viewBox="0 0 180 15" aria-hidden="true"><path d="M3 10Q85-3 175 7M8 14Q90 3 165 11"/></svg></span>。</h1><p>关于技术的探索，关于生活的思考。<br>把零散的灵感，写成有迹可循的日常。</p><a class="text-link" href="#articles">从一篇文章开始 <%- partial('_partial/icon', {name: 'arrow'}) %></a></div>
+  <div class="hero-art" aria-hidden="true"><div class="art-grid"></div><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span><span class="art-label">IDEAS IN PROGRESS</span><div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>a little thought.js</span></div><div class="code-lines"><div><em>01</em><span class="code-comment">// 一切，从空白开始</span></div><div><em>02</em><span class="code-purple">const</span> life = {</div><div><em>03</em>&nbsp; curiosity: <span class="code-green">'always'</span>,</div><div><em>04</em>&nbsp; ideas: <span class="code-orange">Infinity</span>,</div><div><em>05</em>&nbsp; creating: <span class="code-orange">true</span></div><div><em>06</em>};<span class="code-cursor"></span></div></div></div><span class="art-sticker">&lt; / &gt;</span><span class="art-caption">small steps, endless possibilities.</span></div>
+</section>
+<div class="content-grid" id="articles"><section class="article-feed" aria-labelledby="articles-title"><div class="section-heading"><h2 id="articles-title">最近的文字<span><%= site.posts.length %></span></h2><a href="<%- url_for('/archives/') %>">全部归档 <%- partial('_partial/icon', {name: 'arrow'}) %></a></div>
+<% page.posts.each((post, index) => { %><%- partial('_partial/post-card', {post: post, featured: index === 0 && page.current === 1}) %><% }) %>
+<% if (page.total > 1) { %><nav class="pagination" aria-label="分页"><%- paginator({prev_text: '← 上一页', next_text: '下一页 →'}) %></nav><% } %>
+<div class="feed-end"><span></span><p>每一次记录，都是下一次出发的起点 <span>✳</span></p><span></span></div>
+</section><%- partial('_partial/sidebar') %></div>
