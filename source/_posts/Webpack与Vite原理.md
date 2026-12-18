@@ -13,6 +13,8 @@ description: 从模块依赖图理解 Webpack 构建、loader 与 plugin，再�
 
 构建工具主要处理两件事：**把源代码变成浏览器可运行的资源，以及在开发时快速反馈修改**。开发服务、热更新与生产构建不是完全相同的流程。
 
+CommonJS、ES Module 的语法与执行规则见 {% post_link JavaScript模块化与循环依赖 %}。
+
 ## Webpack：从入口构建依赖图
 
 以下以 Webpack 5 的常见流程为例：
