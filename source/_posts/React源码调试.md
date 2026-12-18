@@ -51,7 +51,7 @@ export default App
 ```
 
 ## 初次构建完整流程图
-<!-- 这是一张图片，ocr 内容为： -->
+
 ![](/images/posts/react-source-debugging/01.jpeg)
 
 ## 函数解析
@@ -143,7 +143,7 @@ next1：创建了一个新的 FiberNode 作为 nextChildren 的副本，同步�
 初次调用是更新根 FiberNode，所以调用 updateHostRoot，第二次调用 mountIndeterminateComponent，返回新的 FiberNode。第三次调用 updateHostComponent。
 
 ### updateHostRoot
-调用 processUpdateQueue 遍历处理组件更新队列中的更新，更新当前 FiberNode 的 memoizedState，表示接下来的最新状态。从新状态中获取 nextChildren，这里指 <App/>。这里有对之前的状态中的 nextChildren，如果新旧子节点相同则调用 bailoutOnAlreadyFinishedWork，没有则调用 reconcileChildren，其实就是避免重新渲染。返回 workInProgress.child。
+调用 processUpdateQueue 遍历处理组件更新队列中的更新，更新当前 FiberNode 的 memoizedState，表示接下来的最新状态。从新状态中获取 nextChildren，这里指 `<App/>`。这里有对之前的状态中的 nextChildren，如果新旧子节点相同则调用 bailoutOnAlreadyFinishedWork，没有则调用 reconcileChildren，其实就是避免重新渲染。返回 workInProgress.child。
 
 ### reconcileChildren
 如果当前 workInProgress 原来没有 FiberNode，则调用 reconcileChildFibers 解析 nextChildren 并赋值给 workInProgress.child，如果有 FiberNode，则调用 mountChildFibers。通过这两个函数解析得到 FiberTree。
@@ -152,7 +152,7 @@ next1：创建了一个新的 FiberNode 作为 nextChildren 的副本，同步�
 根据 nextChild.$$typeof 调用不同节点渲染时的 reconcile，最后返回该 FiberNode。
 
 ### reconcileSingleElement
-根据 element.type 调用不同的创建 Fiber 的方法，这里调用 createFiberFromElement；然后调用 createFiberFromTypeAndProps，根据 type 的的类型或值判断，如果明确知道是什么 React 节点类型，调用对应的方法创建 Fiber，如果不知道，则调用 createFiber，给 <App/> 组件创建了一个 FiberNode，该 FiberNode 的 returnFiber 指向当前的 workInProgress，并返回该 FiberNode。
+根据 element.type 调用不同的创建 Fiber 的方法，这里调用 createFiberFromElement；然后调用 createFiberFromTypeAndProps，根据 type 的的类型或值判断，如果明确知道是什么 React 节点类型，调用对应的方法创建 Fiber，如果不知道，则调用 createFiber，给 `<App/>` 组件创建了一个 FiberNode，该 FiberNode 的 returnFiber 指向当前的 workInProgress，并返回该 FiberNode。
 
 ### placeSingleChild
 标记需要插入到 Dom 的新节点，标记 flags 为 2，继续返回该节点。

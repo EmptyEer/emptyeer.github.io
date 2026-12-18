@@ -10,7 +10,8 @@ description: 整理 React 常见面试问题，涵盖虚拟 DOM、组件生命�
 ---
 
 ## React 是什么，与其他框架有什么区别？
-React 是一个用于构建用户界面的 JavaScript 库，它由 Facebook 开发并维护，主要目的是简化Web应用中的<font style="color:#DF2A3F;">视图层</font>开发，并提高大型应用中UI组件的性能和可维护性。  
+React 是一个用于构建用户界面的 JavaScript 库，它由 Facebook 开发并维护，主要目的是简化Web应用中的**视图层**开发，并提高大型应用中UI组件的性能和可维护性。
+
 React有以下几个显著特点：
 
 1. **虚拟DOM**：React 采用了一种名为“虚拟DOM”的技术，这是一份内存中的DOM树副本。当数据发生变化时，React 会先在虚拟DOM上进行更新，然后计算出实际需要改变的部分，最后再将这些变化批量同步到真实的DOM树中。这种方法可以减少直接操作DOM带来的性能开销。
@@ -237,10 +238,10 @@ function Counter() {
 #### React 为什么不建议使用索引作为 key？
 1. 性能问题
     1. 重新渲染效率低：当列表顺序变化时，使用索引 key 会导致 React 无法正确识别元素的变化，导致不必要的重新渲染。  
-<!-- 这是一张图片，ocr 内容为：是否变化 新索引 原索引 元素 KEY是 变了 A 0 1 变了 2 B 变了 3 2 新增 X REACT会认为所有元素都变了,导致全部重新渲染! -->
+
 ![](/images/posts/react-interview/03.png)
     2. 组件状态丢失：如果列表中包含税状态（输入框的值），使用索引 key 会导致状态错乱。  
-<!-- 这是一张图片，ocr 内容为：FUNCTION APP() [LIST, SETLIST] ; USESTATE(['A', 'B', 'C']); CONST  CONST ADDTOP 三 () 三> {  SETLIST(['X', ...LIST]); RETURN <BUTTON ONCLICK;{ADDTOTOP}>添加到顶部</BUTTON> {LIST,MAP((ITEM, INDEX) 三> ( <DIV KEY{INDEX}> {ITEM}: <INPUT /> </DIV> () ); 操作步骤: 1.在A的输入框输入"111" 2.点击"添加到顶部" 预期:A的输入框还是"111" 实际:X的输入框变成"11",A的变空了! 原因: 旧KEY-0输入框状态"11",新KEY-0是X+状态保留给了X! -->
+
 ![](/images/posts/react-interview/04.png)
 2. 行为不可预测
     1. 动态列表问题：当列表动态变化时（过滤，排序），索引 key 无法保证元素的唯一性，可能导致渲染错误。
