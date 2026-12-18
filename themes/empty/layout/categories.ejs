@@ -1,1 +1,19 @@
-<header class="page-heading"><div class="eyebrow"><span class="orange-dot"></span> ORGANIZED THOUGHTS</div><h1>分类目录<span class="title-dot">.</span></h1><p>在不同的方向里，积累一点一滴的发现。</p></header><section class="taxonomy-grid" aria-label="所有分类"><% site.categories.sort('name').forEach(category => { %><a class="taxonomy-card" href="<%- url_for(category.path) %>"><span class="taxonomy-symbol"><%- partial('_partial/icon', {name: 'folder'}) %></span><h2><%= category.name %></h2><span><%= category_count(category) %> 篇文章</span><%- partial('_partial/icon', {name: 'arrow'}) %></a><% }) %></section>
+<header class="page-heading">
+  <div class="eyebrow"><span class="orange-dot"></span> ORGANIZED THOUGHTS</div>
+  <h1>分类目录<span class="title-dot">.</span></h1>
+  <p>在不同的方向里，积累一点一滴的发现。</p>
+</header>
+<section class="taxonomy-grid" aria-label="所有分类">
+  <% site.categories.sort('name').forEach(category => { %><a
+    class="taxonomy-card"
+    href="<%- url_for(category.path) %>"
+    ><span class="taxonomy-symbol"
+      ><%- partial('_partial/icon', {name: 'folder'}) %></span
+    >
+    <h2><%= category.name %></h2>
+    <span
+      ><%= category_count(category) %>
+      篇文章</span
+    ><%- partial('_partial/icon', {name: 'arrow'}) %></a
+  ><% }) %>
+</section>

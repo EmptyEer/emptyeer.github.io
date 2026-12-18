@@ -1,1 +1,60 @@
-<div class="reading-progress" aria-hidden="true"></div><div class="post-layout"><article class="full-post"><header class="post-heading"><a class="text-link" href="<%- url_for('/archives/') %>">← 所有文章</a><div class="post-meta"><time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time><span class="meta-dot">/</span><span><%= reading_minutes(page.content) %> 分钟阅读</span></div><h1><%= page.title %></h1><div class="post-tags"><% page.tags.forEach(tag => { %><a href="<%- url_for(tag.path) %>"># <%= tag.name %></a><% }) %></div></header><div class="prose"><%- page.content %></div><div class="post-signoff"><span class="avatar small-avatar">E</span><div><strong><%= config.author %></strong><p>感谢阅读。保持好奇，下篇再见。</p></div><span class="signoff-star">✳</span></div><nav class="post-pagination" aria-label="相邻文章"><% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>"><small>← 较新的一篇</small><span><%= page.prev.title %></span></a><% } %><% if (page.next) { %><a href="<%- url_for(page.next.path) %>"><small>较早的一篇 →</small><span><%= page.next.title %></span></a><% } %></nav></article><aside class="toc-sidebar"><div class="toc-inner"><h2><%- partial('_partial/icon', {name: 'book'}) %> 本文目录</h2><% const contents = toc(page.content, {list_number: false, max_depth: 3}); %><%- contents || '<p class="muted">这是一篇短记，慢慢读就好。</p>' %><a class="toc-back" href="#main">↑ 回到文章开头</a></div></aside></div>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="post-layout">
+  <article class="full-post">
+    <header class="post-heading">
+      <a class="text-link" href="<%- url_for('/archives/') %>">← 所有文章</a>
+      <div class="post-meta">
+        <time datetime="<%= date_xml(page.date) %>"
+          ><%= date(page.date, 'YYYY.MM.DD') %></time
+        ><span class="meta-dot">/</span
+        ><span
+          ><%= reading_minutes(page.content) %>
+          分钟阅读</span
+        >
+      </div>
+      <h1><%= page.title %></h1>
+      <div class="post-tags">
+        <% page.tags.forEach(tag => { %><a href="<%- url_for(tag.path) %>"
+          >#
+          <%= tag.name %></a
+        ><% }) %>
+      </div>
+    </header>
+    <div class="prose"><%- page.content %></div>
+    <div class="post-signoff">
+      <span class="avatar small-avatar">E</span>
+      <div>
+        <strong><%= config.author %></strong>
+        <p>感谢阅读。保持好奇，下篇再见。</p>
+      </div>
+      <span class="signoff-star">✳</span>
+    </div>
+    <nav class="post-pagination" aria-label="相邻文章">
+      <% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>"
+        ><small>← 较新的一篇</small><span><%= page.prev.title %></span></a
+      ><% } %>
+      <% if (page.next) { %><a href="<%- url_for(page.next.path) %>"
+        ><small>较早的一篇 →</small><span><%= page.next.title %></span></a
+      ><% } %>
+    </nav>
+  </article>
+  <aside class="toc-sidebar">
+    <div class="toc-inner">
+      <h2>
+        <%- partial('_partial/icon', {name: 'book'}) %>
+        本文目录
+      </h2>
+      <%
+        const contents = toc(page.content, {
+          list_number: false,
+          max_depth: 3
+        });
+      %>
+      <%- contents || '<p class="muted">这是一篇短记，慢慢读就好。</p>' %><a
+        class="toc-back"
+        href="#main"
+        >↑ 回到文章开头</a
+      >
+    </div>
+  </aside>
+</div>

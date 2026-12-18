@@ -1,1 +1,22 @@
-<div class="about-layout"><div class="page-heading"><div class="eyebrow"><span class="orange-dot"></span> A LITTLE ABOUT THIS SPACE</div><h1>关于这个角落<span class="title-dot">.</span></h1><p>给想法一片空白，让记录慢慢发生。</p></div><div class="about-body panel"><span class="avatar">E<span>✳</span></span><div class="prose"><%- page.content %></div><a class="button-primary" href="<%= theme.github %>" target="_blank" rel="noopener noreferrer"><%- partial('_partial/icon', {name: 'github'}) %> 在 GitHub 找到我 <%- partial('_partial/icon', {name: 'arrow'}) %></a></div></div>
+<div class="about-layout">
+  <div class="page-heading">
+    <div class="eyebrow">
+      <span class="orange-dot"></span> A LITTLE ABOUT THIS SPACE
+    </div>
+    <h1>关于这个角落<span class="title-dot">.</span></h1>
+    <p>给想法一片空白，让记录慢慢发生。</p>
+  </div>
+  <div class="about-body panel">
+    <span class="avatar">E<span>✳</span></span>
+    <div class="prose"><%- page.content %></div>
+    <a
+      class="button-primary"
+      href="<%= theme.github %>"
+      target="_blank"
+      rel="noopener noreferrer"
+      ><%- partial('_partial/icon', {name: 'github'}) %>
+      在 GitHub 找到我
+      <%- partial('_partial/icon', {name: 'arrow'}) %></a
+    >
+  </div>
+</div>

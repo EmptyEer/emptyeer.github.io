@@ -1,17 +1,62 @@
 <header class="site-header">
   <div class="header-inner wrap">
-    <a class="brand" href="<%- url_for('/') %>" aria-label="<%= config.title %>，回到首页"><span class="brand-mark">空<span></span></span><span class="brand-name"><%= config.title %><small>EMPTY'S JOURNAL</small></span></a>
+    <a
+      class="brand"
+      href="<%- url_for('/') %>"
+      aria-label="<%= config.title %>，回到首页"
+      ><span class="brand-mark">空<span></span></span
+      ><span class="brand-name"
+        ><%= config.title %><small>EMPTY'S JOURNAL</small></span
+      ></a
+    >
     <nav class="desktop-nav" aria-label="主导航">
-      <% theme.nav.forEach(item => { const active = item.path === '/' ? is_home() : path.startsWith(item.path.slice(1)); %>
-        <a href="<%- url_for(item.path) %>" <%- active ? 'class="active" aria-current="page"' : '' %>><%= item.name %></a>
+      <%
+        theme.nav.forEach(item => {
+          const active = item.path === '/'
+            ? is_home()
+            : path.startsWith(item.path.slice(1));
+      %>
+      <a
+        href="<%- url_for(item.path) %>"
+        <%- active ? 'class="active" aria-current="page"' : '' %>
+        ><%= item.name %></a
+      >
       <% }) %>
     </nav>
     <div class="header-actions">
-      <button class="icon-button search-trigger" type="button" aria-label="搜索文章"><%- partial('_partial/icon', {name: 'search'}) %><kbd>⌘ K</kbd></button>
+      <button
+        class="icon-button search-trigger"
+        type="button"
+        aria-label="搜索文章"
+      >
+        <%- partial('_partial/icon', {name: 'search'}) %><kbd>⌘ K</kbd>
+      </button>
       <span class="action-divider"></span>
-      <button class="icon-button theme-toggle" type="button" aria-label="切换深色模式"><span class="moon-icon"><%- partial('_partial/icon', {name: 'moon'}) %></span><span class="sun-icon"><%- partial('_partial/icon', {name: 'sun'}) %></span></button>
-      <button class="icon-button mobile-menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><%- partial('_partial/icon', {name: 'menu'}) %></button>
+      <button
+        class="icon-button theme-toggle"
+        type="button"
+        aria-label="切换深色模式"
+      >
+        <span class="moon-icon"
+          ><%- partial('_partial/icon', {name: 'moon'}) %></span
+        ><span class="sun-icon"
+          ><%- partial('_partial/icon', {name: 'sun'}) %></span
+        >
+      </button>
+      <button
+        class="icon-button mobile-menu-toggle"
+        type="button"
+        aria-label="打开导航"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <%- partial('_partial/icon', {name: 'menu'}) %>
+      </button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="移动导航" hidden><% theme.nav.forEach(item => { %><a href="<%- url_for(item.path) %>"><%= item.name %></a><% }) %></nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="移动导航" hidden>
+    <% theme.nav.forEach(item => { %><a href="<%- url_for(item.path) %>"
+      ><%= item.name %></a
+    ><% }) %>
+  </nav>
 </header>

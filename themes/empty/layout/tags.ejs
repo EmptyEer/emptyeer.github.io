@@ -1,1 +1,19 @@
-<header class="page-heading"><div class="eyebrow"><span class="orange-dot"></span> FOLLOW YOUR CURIOSITY</div><h1>标签漫游<span class="title-dot">.</span></h1><p>从一个关键词出发，找到感兴趣的内容。</p></header><section class="taxonomy-grid" aria-label="所有标签"><% site.tags.sort('length', -1).forEach(tag => { %><a class="taxonomy-card" href="<%- url_for(tag.path) %>"><span class="taxonomy-symbol">#</span><h2><%= tag.name %></h2><span><%= tag.length %> 篇文章</span><%- partial('_partial/icon', {name: 'arrow'}) %></a><% }) %></section>
+<header class="page-heading">
+  <div class="eyebrow">
+    <span class="orange-dot"></span> FOLLOW YOUR CURIOSITY
+  </div>
+  <h1>标签漫游<span class="title-dot">.</span></h1>
+  <p>从一个关键词出发，找到感兴趣的内容。</p>
+</header>
+<section class="taxonomy-grid" aria-label="所有标签">
+  <% site.tags.sort('length', -1).forEach(tag => { %><a
+    class="taxonomy-card"
+    href="<%- url_for(tag.path) %>"
+    ><span class="taxonomy-symbol">#</span>
+    <h2><%= tag.name %></h2>
+    <span
+      ><%= tag.length %>
+      篇文章</span
+    ><%- partial('_partial/icon', {name: 'arrow'}) %></a
+  ><% }) %>
+</section>
